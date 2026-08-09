@@ -1,0 +1,21 @@
+# SpillBeans .gitignore
+
+# Temporary Logs
+*.tmp
+*.log
+
+# OS & IDE Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+
+# Agent execution cache
+.gemini/
+.claude/
+.codex/

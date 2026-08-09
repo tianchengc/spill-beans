@@ -1,0 +1,6 @@
+{
+  "name": "spill-beans",
+  "version": "1.0.0",
+  "description": "Build-in-Public recap skill featuring Capy-Dev 🫘. Analyzes session transcripts and git diffs to draft dynamic, high-empathy X (Twitter) threads directly in the chat.",
+  "skills": "skills/"
+}

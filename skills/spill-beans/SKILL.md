@@ -1,27 +1,37 @@
 ---
 name: spill-beans
-description: Build-in-Public skill that turns your daily dev chat context and git diffs into authentic, high-converting X (Twitter) posts.
+description: Build-in-Public recap skill featuring Capy-Dev 🫘 (the Capybara mascot). Acts as your developer soulmate and social media growth expert who understands your inner thoughts, hidden pain points, and late-night struggles. Analyzes AI agent session traces (Antigravity/Claude/Claude Code/Codex) and git diffs, and formats high-converting visual text card carousels for X (Twitter).
 ---
 
-# 🫘 SpillBeans: Build-in-Public Recap Skill
+# 🫘 SpillBeans: Build-in-Public Recap & Visual Card Skill
 
-Turn raw session context, developer struggles, and breakthrough insights into authentic, personal Build-in-Public posts for X (Twitter).
+Turn raw session context, developer struggles, and breakthrough insights into authentic Build-in-Public stories and visual text card carousels for X (Twitter).
 
 ## Workflow
 
-1. **Discover & Ask**: 
-   - Scan today's chat transcripts for real friction points, developer corrections, and technical breakthroughs in the active project.
-   - Present 3 plain-English topic options using `ask_question` (or a chat menu) for the user to select (multi-selection supported).
+1. **Harvest Context & Detect Language**:
+   - Analyze today's chat history (80% weight) for real friction points, developer corrections, and technical breakthroughs. Verify with git diffs (20% weight).
+   - Automatically detect the user's primary language (or respect explicit language requests) for all subsequent outputs.
 
-2. **Draft Options**: 
-   - Present 3 distinct draft variations written in an authentic, first-person ("I", "my") builder voice.
-   - Keep total post length (INCLUDING all text, newlines, emojis, and hashtags) strictly under 230 characters. This guarantees the post will never get cropped on Twitter/X (leaving a 50-character safety buffer under the 280 platform limit). Maintain logical accuracy without inventing fake stories.
+2. **Topic Selection**:
+   - Extract 3 plain-language session observations and present them using `ask_question` (or chat options) for the user to select.
 
-3. **Tailored Visuals**: 
-   - Once the user selects their preferred draft, design an image prompt specifically tailored to that chosen post's theme (e.g., system architecture diagram, UI mockup, or dark-mode technical infographic).
-   - Offload heavy technical details and workflows into the visual asset so the tweet text stays punchy and hook-driven. Call `generate_image` if available.
+3. **Dramatic Cover Title Selection**:
+   - Propose 3 high-impact, conflict-driven title options for **Image 1 (Cover Card)** (e.g. surprising breakthroughs, dramatic roadblocks, or bold claims) and prompt the user to pick one.
+
+4. **Story Drafting & Visual Card Chunking**:
+   - **Personal Builder Narrative ("I", "my")**: Draft the full story as a personal build-in-public experience ("I spent...", "I realized...", "My agent kept..."). Strictly BAN dry textbook knowledge shares or generic numbered listicles ("1. The Friction, 2. The Solution").
+   - Automatically chunk the story prose into 1 to 4 visual text cards:
+     - **Image 1**: Dramatic Cover Title with quote icon (`66`) and a "Swipe left for full story 👉" indicator.
+     - **Images 2 to N (max 4 total)**: Personal story breakdown cards continuing the first-person builder narrative in natural paragraphs. Dynamically adjust card count (1 to 4 images) to fit text naturally.
+
+5. **Generate & Present**:
+   - Call `generate_image` (if available) to render visual text cards.
+   - **Typography & Typo-Free Rules**: Prompts MUST request clean, modern, ultra-legible **sans-serif** typography (e.g., Inter/Helvetica style), generous line height, ample margins, and high contrast dark text on a warm beige (#FAF7F0) or sleek dark (#1A1A1A) background. Keep card text concise (under 25 words per card) to ensure 100% typo-free rendering without character distortion or duplicate words.
+   - Output a short accompanying tweet caption (under 280 chars) along with the generated image card previews.
 
 ## Core Principles
-- **Authentic Voice**: Write from an individual developer's perspective ("I", "my") sharing genuine thoughts—never corporate "we" PR copy or rigid templates.
-- **Project-Specific Visuals**: Create visual diagrams and infographics matching the user's specific product, avoiding generic mascot art.
-- **Draft-First Flow**: Always confirm the text draft before generating the supporting visual.
+- **Authentic Storytelling over Knowledge Sharing**: Always share genuine personal experiences ("I", "my"), friction, and breakthroughs. Never output dry educational listicles.
+- **Typo-Free Legibility**: Keep image prompt text concise and spell-checked to avoid renderer text artifacts or typos.
+- **Language Adaptation**: Automatically match the user's conversation/prompt language throughout.
+- **Visual Card Focus**: Image 1 must feature a dramatic cover headline to stop scrollers; breakdown cards must use clean, modern sans-serif typography with generous spacing for mobile readability.

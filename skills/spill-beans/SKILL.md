@@ -30,34 +30,29 @@ Follow this 2-stage interactive flow to harvest context, choose narrative angles
 
 ### 2. Interactive Topic Selection (Grill-Me Mode - Step 1)
 - Extract 3 or more actual, specific events, friction points, or discoveries that took place in today's session.
-- **STRICT BAN ON STATIC CATEGORY LABELS**: Never label options with hardcoded category prefixes like "Angle A (Developer-Agent Friction)", "Angle B (Prompting Insight)", "Angle C (Real Builder Struggle)", etc.
-- Present each option as a direct, plain-English summary of what actually happened in today's session (e.g., *"Stopping the AI agent from auto-committing code before human review"*, *"Using Ponytail's README as a reference to fix the plugin layout"*).
+- **STRICT BAN ON STATIC CATEGORY LABELS**: Never label options with hardcoded category prefixes like "Angle A (Developer-Agent Friction)", "Angle B (Prompting Insight)", etc.
+- Present each option as a direct, plain-English summary of what actually happened in today's session.
 - Use the `ask_question` tool (or present a choice menu in chat) to ask the user which specific topic(s) they want to feature in their post (supporting multi-selection).
 
 ### 3. Draft Presentation & Selection (Grill-Me Mode - Step 2)
 - Based on the user's selected observation(s), present 3 distinct post options for the user to choose from.
-- **STRICT LOGICAL INTEGRITY (NO FAKE CAUSAL LINKS)**:
-  - NEVER invent fake cause-and-effect relationships between separate observations (e.g. do NOT claim that providing a reference project solved an auto-commit issue, as they are completely unrelated).
-  - If multiple observations are selected, provide options that focus **deeply on one observation per draft**, as well as an option that lists them as clearly distinct, separate points.
-- **NO STATIC DRAFT TEMPLATES**:
-  - Do NOT follow fixed draft names, formulas, or patterns.
-  - Let the natural thought dictate the structure (a short tweet, a multi-paragraph thought, or a bulleted list).
-- **STRICT FIRST-PERSON ("I") PERSPECTIVE**:
-  - Write ALL posts from the individual builder's personal perspective (**"I"**, **"my"**, **"me"**).
-  - Posts must sound like a real engineer tweeting personal observations from their phone/laptop—never a corporate PR announcement, press release, or medium article. Avoid artificial thread numbering (`1/4`, `2/4`).
+- **CHARACTER BUDGET (HARD LIMIT 280, TARGET < 250)**: Twitter/X's hard character limit for free accounts is 280 characters. Target under 250 characters (including hashtags and spaces) to leave a 30-character safety buffer for links or edits. Keep copy punchy and hook-driven.
+- **STRICT LOGICAL INTEGRITY (NO FAKE CAUSAL LINKS)**: Never invent fake cause-and-effect relationships between separate observations.
+- **STRICT FIRST-PERSON ("I") PERSPECTIVE**: Write ALL posts from the individual builder's personal perspective (**"I"**, **"my"**, **"me"**).
 
-### 4. Tailored Image Generation (Optional & Draft-Specific)
+### 4. Tailored Image Generation & Infographic Offloading
+- **Offload Details into the Visual Asset**: Since tweet text is limited to 280 characters, design the image prompt to carry the detailed architectural breakdown, code flow, or pros/cons directly inside a high-res dark-mode infographic!
 - **Generate Image AFTER Draft Selection**: Design the image prompt ONLY after the user selects their preferred draft option, ensuring the visual perfectly matches the selected post's theme.
-- **STRICT BAN ON GENERIC MASCOT IMAGES**: Do NOT generate capybara images or generic mascot art unless the user explicitly requests them. Visuals must represent the project architecture, a dark-mode code snippet, a UI mockup, or a conceptual infographic relevant to the post.
+- **STRICT BAN ON GENERIC MASCOT IMAGES**: Do NOT generate capybara images or generic mascot art unless explicitly requested. Visuals must represent the project architecture, dark-mode code flow, UI mockup, or a technical infographic displaying the post's core ideas.
 - If an image generation tool (like `generate_image` or an MCP image server) is available, call it with the draft-tailored prompt. If not available, skip image generation or describe the visual concept textually.
 
 ### 5. Final Output Presenting
 - Output the chosen draft along with its matching generated image in a clean markdown code block ready to post to Twitter/X.
+- Explicitly report the exact character count of the text post to verify it is under 280 characters.
 
 ## Common Mistakes
-- **Using hardcoded category labels ("Angle A", "Angle B")**: Never prefix topic options with static category labels. Describe the actual session events directly in plain English.
-- **Inventing fake cause-and-effect links**: Never link unrelated developer observations into a fake story. Keep observations logically accurate.
-- **Following rigid draft templates**: Never use fixed template formulas or draft labels. Adapt formatting dynamically to the natural thought.
-- **Writing in corporate "we" instead of personal "I"**: Never use "we" or "our" for individual developer posts. Always write from the personal "I/my" perspective.
+- **Exceeding Twitter's 280-character limit**: Single tweets over 280 characters get cropped on Twitter. Always keep text under 250 characters and offload details into the image.
+- **Using hardcoded category labels ("Angle A", "Angle B")**: Describe session events directly in plain English.
+- **Inventing fake cause-and-effect links**: Never link unrelated developer observations into a fake story.
+- **Writing in corporate "we" instead of personal "I"**: Always write from the personal "I/my" perspective.
 - **Generating the image before draft selection**: Always let the user select their text draft first, then generate an image tailored specifically to that chosen draft.
-- **Generating random mascot images**: Never generate capybaras or generic mascot art unless explicitly requested.

@@ -43,33 +43,53 @@ Capy-Dev (your mascot & co-pilot) looks beyond raw code diffs to read between th
 
 ## 🚀 Installation
 
-Install `spill-beans` using your AI agent's plugin manager or marketplace:
+You can install `spill-beans` using plugin managers or manually download the skill file:
 
 ### 1. Claude Code
-Run these two commands inside your Claude Code session:
-```bash
-/plugin marketplace add tianchengc/spill-beans
-/plugin install spill-beans@spill-beans
-```
+* **As a Plugin (Recommended)**: Register the registry and install:
+  ```bash
+  /plugin marketplace add tianchengc/spill-beans
+  /plugin install spill-beans@spill-beans
+  ```
+* **Manual Skill Download**: Run this in your terminal to fetch the skill file directly:
+  ```bash
+  mkdir -p ~/.claude/skills/spill-beans
+  curl -fsSL https://raw.githubusercontent.com/tianchengc/spill-beans/main/skills/spill-beans/SKILL.md -o ~/.claude/skills/spill-beans/SKILL.md
+  ```
 
 ### 2. Codex
-Run the install commands in your Codex session:
-```bash
-codex plugin marketplace add tianchengc/spill-beans
-codex plugin install spill-beans@spill-beans
-```
+* **As a Plugin (Recommended)**: Register the registry and install:
+  ```bash
+  codex plugin marketplace add tianchengc/spill-beans
+  codex plugin install spill-beans@spill-beans
+  ```
+* **Manual Skill Download**: Run this in your terminal to fetch the skill file directly:
+  ```bash
+  mkdir -p ~/.agents/skills/spill-beans
+  curl -fsSL https://raw.githubusercontent.com/tianchengc/spill-beans/main/skills/spill-beans/SKILL.md -o ~/.agents/skills/spill-beans/SKILL.md
+  ```
 
 ### 3. Google Antigravity
-Install the plugin directly using the `agy` command line in your session:
-```bash
-agy plugin install https://github.com/tianchengc/spill-beans
-```
+* **For CLI Users**: Install directly using the `agy` tool in your terminal:
+  ```bash
+  agy plugin install https://github.com/tianchengc/spill-beans
+  ```
+* **For IDE Users**: Run this in your terminal to fetch and install the skill globally:
+  ```bash
+  mkdir -p ~/.gemini/config/skills/spill-beans
+  curl -fsSL https://raw.githubusercontent.com/tianchengc/spill-beans/main/skills/spill-beans/SKILL.md -o ~/.gemini/config/skills/spill-beans/SKILL.md
+  ```
 
 ### 4. Gemini CLI
-Install the extension in your Gemini session:
-```bash
-gemini extensions install https://github.com/tianchengc/spill-beans
-```
+* **As an Extension (Recommended)**: Install via the `gemini` CLI:
+  ```bash
+  gemini extensions install https://github.com/tianchengc/spill-beans
+  ```
+* **Manual Skill Download**: Run this in your terminal to fetch the skill file directly:
+  ```bash
+  mkdir -p ~/.gemini/skills/spill-beans
+  curl -fsSL https://raw.githubusercontent.com/tianchengc/spill-beans/main/skills/spill-beans/SKILL.md -o ~/.gemini/skills/spill-beans/SKILL.md
+  ```
 
 ---
 

@@ -41,59 +41,68 @@ Capy-Dev (your mascot & co-pilot) looks beyond raw code diffs to read between th
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Installation
 
-### 1. Trigger the Skill in Chat
-Simply ask your AI agent in chat:
+Install `spill-beans` using your AI agent's plugin manager or marketplace:
 
-```text
-/spill-beans
-```
-or
-```text
-Act as my dev soulmate and spill the beans on today's dev progress for X!
+### 1. Claude Code
+Run these two commands inside your Claude Code session:
+```bash
+/plugin marketplace add tianchengc/spill-beans
+/plugin install spill-beans@spill-beans
 ```
 
-### 2. Copy and Paste
-The agent will analyze the workspace changes, reflect on the session context, and print a formatted X thread directly in the chat. You can review, make tweaks, and copy-paste it directly to X!
+### 2. Codex
+Run the install commands in your Codex session:
+```bash
+codex plugin marketplace add tianchengc/spill-beans
+codex plugin install spill-beans@spill-beans
+```
+
+### 3. Google Antigravity
+Install the plugin directly using the `agy` command line in your session:
+```bash
+agy plugin install https://github.com/tianchengc/spill-beans
+```
+
+### 4. Gemini CLI
+Install the extension in your Gemini session:
+```bash
+gemini extensions install https://github.com/tianchengc/spill-beans
+```
 
 ---
 
-## 🧵 Example Output: The Dev Soulmate Persona (Organic & Dynamic)
+## 📖 Examples
 
-```text
-🧵 1/4 Deleted 3 scripts, 2 config folders, and 1 local DB. 
+Once installed, simply trigger the skill directly in your chat session.
 
-Spilling the beans on today's massive SpillBeans refactoring journey:
+### 1. How to Trigger
+Invoke the command using slash commands or natural language:
+* `/spill-beans`
+* `Act as my dev soulmate and spill the beans on today's dev progress!`
 
-I spent the last 4 hours deleting the very code I wrote yesterday. And it felt amazing. Here is why 👇
+### 2. Specifying a Time Range
+You can ask the agent to recap specific time windows:
+* `/spill-beans recap yesterday's progress`
+* `Act as my dev soulmate and summarize my commits from this week`
+* `/spill-beans for range 2026-08-01..2026-08-05`
 
-2/4 When I started, I built complex Python scripts to harvest logs and check tweet lengths, plus local JSON files to store templates. 
-
-But I realized: when you're working with advanced AI agents, you don't need rigid templates or custom CLI scrapers. The LLM can just read your workspace and draft the posts dynamically. 
-
-3/4 By removing the CLI overhead, the agent now reads the conversation history directly to extract the *emotional* roadblocks, and only cross-references git diffs for technical facts. 
-
-No more formulaic, templated posts. Every build-in-public update is now 100% organic and dynamic.
-
-4/4 The lesson: Don't write code to do what your LLM co-pilot can already do natively. 
-
-The best code is the code you delete. What's the last over-engineered feature you stripped out of your project? #BuildInPublic #AIAgents #DevLife
-```
-
+### 3. Customizing Content & Style
+Instruct Capy-Dev to adjust the tone, format, or technical focus of your updates:
+* `/spill-beans focus on the struggle we had with async/await and make it sarcastic`
+* `/spill-beans write a technical deep-dive on the new database schema and skip the emotional monologue`
+* `/spill-beans draft a single viral post instead of a thread, and add a CTA to star the repository`
 
 ---
 
-## 📁 Repository Structure
-
-```text
-build-in-public/spill-beans/
-├── assets/
-│   └── logo.png                  # Capy-Dev mascot spilling beans
-├── .gitignore                    # Python & temp exclusions
-├── SKILL.md                      # Cross-agent skill specification
-└── README.md                     # This star-worthy guide 🫘
-```
+## 📖 Interactive Workflow Flow (5-Step Execution)
+When triggered, `spill-beans` executes the following interactive flow:
+1. **Harvest & Summarize**: The agent reads daily chat transcripts (80% weight) and git diffs (20% weight) to compile today's technical wins and emotional peaks/valleys.
+2. **Topic Selection (/grill-me style)**: The agent extracts 2-3 unique angles (e.g. Empathetic struggle vs. Technical breakthrough vs. AI synergy/humor) and prompts you to select which ones to focus on (multi-selection).
+3. **Draft & Plan Visuals**: The agent drafts your X post/thread based on your selection, and designs visual prompts for supporting graphics.
+4. **Generate Supporting Images**: The agent runs the `generate_image` tool to create customized visual graphics (e.g., stylized code highlights or Capy-Dev illustrations).
+5. **Final Output**: The agent prints the copy-pasteable Markdown thread in chat and embeds the generated image files for download.
 
 ---
 

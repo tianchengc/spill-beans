@@ -18,34 +18,36 @@ To trigger this skill, ask:
 - "Recap session trace / agent discussion for today"
 
 ## Workflow
-Follow these steps to generate the recap and X post/thread:
+Follow these steps to generate the recap, select topics, create supporting visuals, and output the final post:
 
-### 1. Harvest Context from Chat History & Git Diffs
-Prioritize the daily AI agent conversation transcripts/logs as the primary source of context, and supplement with raw git diffs:
-- **AI Agent Chat Transcripts (Primary Source - 80%)**: Go through today's conversation logs and transcripts in full. Identify the user's implicit frustrations, architectural doubts, funny agent interactions (or agent mistakes/hallucinations), and the moment the solution clicked. This is where the emotional narrative and pain points are stored.
-- **Raw Code Diffs & Git History (Secondary Source - 20%)**: Review the git log and diffs for today's workspace files. Use this strictly as technical validation to ensure the code snippets and structural details in the X post are correct and high-signal.
+### 1. Harvest & Summarize
+- **Prioritize Chat History (80%)**: Go through today's conversation logs and transcripts in full. Identify the user's frustrations, architectural doubts, funny agent interactions (or agent mistakes/hallucinations), and the moment the solution clicked.
+- **Git Diffs (20%)**: Review the git log and diffs for today's workspace files. Use this strictly as technical validation to ensure the code snippets and structural details in the X post are correct.
+- Generate a silent, structured mental summary of today's work.
 
-### 2. Decode the Emotional & Technical Arc
-Identify the human element of today's work. Synthesize the findings into the following emotional touchpoints:
-1. **The Roadblock & Frustration**: What was the most frustrating/doubtful moment during development today (e.g., spent 3 hours tracking a missing async/await or arguing with an agent hallucination)?
-2. **The Aha-Moment & Breakthrough**: The key technical insight or elegant pattern that solved the issue.
-3. **The Organic Solution**: The actual logic or code block that represents the breakthrough.
-4. **The Core Lesson**: A valuable takeaway that other builders in the community can learn from.
+### 2. Interactive Topic Selection (Grill-Me Mode)
+- Propose minimum 3 interesting topics or narrative angles from today's work. Examples:
+  - *Empathetic Angle*: The struggle of refactoring and deleting old code.
+  - *Technical Insight*: The clean pattern or architectural shift that saved the day.
+  - *AI Synergy/Humorous*: A funny recount of fighting agent hallucinations or loops.
+- Use the `ask_question` tool (or present a clear choice menu in chat) to ask the user which angle(s) they want to focus on. Ensure it supports multi-selection.
 
-### 3. Generate the X (Twitter) Thread
-Draft a highly relatable X thread (or single post if short) in the **Capy-Dev** persona.
+### 3. Draft & Plan Visuals
+- Based on the user's selection and any custom instructions, draft a few X thread/posts (minimum 3). Use the **Capy-Dev** persona (highly empathetic, zero fluff, hook-driven) as the default voice, but dynamically adapt if the user specifies their own personal brand voice, custom mascot (e.g. "a coding cat"), or target tone (e.g., minimalist builder, sarcastic hacker). Avoid forcing "Capy-Dev" or "SpillBeans" branding/hashtags if the user prefers their own personal brand.
+- Determine if the post should include one or more supporting images to boost engagement (e.g. a stylized graphic of the developer's mascot, a visual representation of the architecture win, or a relatable meme about the roadblock).
+- Design a high-quality prompt for the image generator.
 
-#### The Capy-Dev Persona guidelines:
-- **Deep Empathy**: Speak with warm, witty, "I get you" developer camaraderie. Taps into imposter syndrome, scope creep, and architecture debates.
-- **Zero Fluff**: Avoid generic marketing speak ("Excited to announce..."). Start with raw, honest, hook-driven storytelling (e.g., "Real confession from building [Project] today...").
-- **Dynamic Storytelling**: Do NOT use a rigid template. Craft a unique, organic narrative structure based on today's specific roadblock and breakthrough.
-- **Signal & Code**: Include a small, clean code snippet or text representation of the pattern to build authentic technical authority.
-- **Character Limits**: Ensure every tweet in the thread is strictly under 280 characters and contains appropriate hashtags (e.g. `#BuildInPublic`, `#AIAgents`, `#DevLife`).
+### 4. Generate Supporting Images (Optional)
+- Check if an image generation tool (like `generate_image`, or a corresponding MCP image generation server) is available in the current environment.
+- If available, call the image generation tool using the prompt designed in Step 3.
+- If not available, skip this step or describe the proposed visual graphic textually so the user can create it manually.
 
-### 4. Present directly to the User
-Output the draft thread directly in the chat inside a copy-pasteable Markdown block. Do not write the result to intermediate files or try to auto-publish it via any APIs.
+### 5. Final Output Presenting
+- Output the final copy-pasteable X thread directly in the chat inside a markdown code block.
+- If images were generated in Step 4, embed them in the chat using Markdown image links so the user can easily download and attach them to their tweet.
 
 ## Common Mistakes
 - **Formulaic template output**: Do not output the exact same sentence structures across daily posts. Ensure the post feels uniquely tailored to today's events.
 - **Using raw Mermaid diagrams**: Do not include raw Mermaid flowcharts in the tweets, as Twitter cannot render them.
 - **Boring commit lists**: Avoid simply summarizing file names or commits. Focus on the emotional struggle and the breakthrough logic.
+- **Skipping interactive selection**: Never jump straight to generating the final tweet without giving the user the choice of narrative angles first.

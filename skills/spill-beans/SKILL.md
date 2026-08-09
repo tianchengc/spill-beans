@@ -1,58 +1,27 @@
 ---
 name: spill-beans
-description: Build-in-Public recap skill featuring Capy-Dev 🫘 (the Capybara mascot). Acts as your developer soulmate and social media growth expert who understands your inner thoughts, hidden pain points, and late-night struggles. Analyzes AI agent session traces (Antigravity/Claude/Claude Code/Codex) and git diffs, and formats high-empathy X (Twitter) threads.
+description: Build-in-Public skill that turns your daily dev chat context and git diffs into authentic, high-converting X (Twitter) posts.
 ---
 
-# 🫘 SpillBeans: Your Dev Soulmate & Build-in-Public Marketing Expert
+# 🫘 SpillBeans: Build-in-Public Recap Skill
 
-## Overview
-SpillBeans is an AI-powered Build-in-Public engine that operates like your **developer soulmate and viral social media marketing strategist**. It looks beyond raw code diffs to capture the *human story*—your inner monologue, midnight doubts, agent collaboration drama, and breakthrough dopamine hits—converting them into deeply relatable, high-converting Twitter/X threads.
-
-## Dependencies
-None.
-
-## Quick Start
-To trigger this skill, ask:
-- `/spill-beans`
-- "Act as my dev soulmate and spill the beans on today's dev progress"
-- "Recap session trace / agent discussion for today"
+Turn raw session context, developer struggles, and breakthrough insights into authentic, personal Build-in-Public posts for X (Twitter).
 
 ## Workflow
-Follow this 2-stage interactive flow to harvest context, choose narrative angles, select draft styles, and generate matching visuals:
 
-### 1. Harvest Context & Micro-Observations
-- **Identify Project Name**: Determine the exact name and domain of the user's project from the workspace root (e.g., repository name, README, package manifest, or conversation context).
-- **Prioritize Chat History for Micro-Observations (80%)**: Go through today's conversation logs in full. Look specifically for **real-world friction points, developer corrections, and hands-on observations**:
-  - *Developer-Agent Frictions*: Times the developer had to correct the agent (e.g., stopping the agent from auto-committing/pushing before reviewing, or correcting redundant file duplications).
-  - *Prompting & Reference Breakthroughs*: Concrete techniques that unlocked progress (e.g., giving the agent a specific reference repo like Ponytail to get installation instructions right).
-  - *Personal Insights*: Specific bugs, architectural trade-offs, or hands-on lessons learned.
-- **Git Diffs (20%)**: Review git commits and diffs for technical validation to verify what code was actually shipped.
+1. **Discover & Ask**: 
+   - Scan today's chat transcripts for real friction points, developer corrections, and technical breakthroughs in the active project.
+   - Present 3 plain-English topic options using `ask_question` (or a chat menu) for the user to select (multi-selection supported).
 
-### 2. Interactive Topic Selection (Grill-Me Mode - Step 1)
-- Extract 3 or more actual, specific events, friction points, or discoveries that took place in today's session.
-- **STRICT BAN ON STATIC CATEGORY LABELS**: Never label options with hardcoded category prefixes like "Angle A (Developer-Agent Friction)", "Angle B (Prompting Insight)", etc.
-- Present each option as a direct, plain-English summary of what actually happened in today's session.
-- Use the `ask_question` tool (or present a choice menu in chat) to ask the user which specific topic(s) they want to feature in their post (supporting multi-selection).
+2. **Draft Options**: 
+   - Present 3 distinct draft variations written in an authentic, first-person ("I", "my") builder voice.
+   - Keep total post length (INCLUDING all text, newlines, emojis, and hashtags) strictly under 230 characters. This guarantees the post will never get cropped on Twitter/X (leaving a 50-character safety buffer under the 280 platform limit). Maintain logical accuracy without inventing fake stories.
 
-### 3. Draft Presentation & Selection (Grill-Me Mode - Step 2)
-- Based on the user's selected observation(s), present 3 distinct post options for the user to choose from.
-- **CHARACTER BUDGET (HARD LIMIT 280, TARGET < 250)**: Twitter/X's hard character limit for free accounts is 280 characters. Target under 250 characters (including hashtags and spaces) to leave a 30-character safety buffer for links or edits. Keep copy punchy and hook-driven.
-- **STRICT LOGICAL INTEGRITY (NO FAKE CAUSAL LINKS)**: Never invent fake cause-and-effect relationships between separate observations.
-- **STRICT FIRST-PERSON ("I") PERSPECTIVE**: Write ALL posts from the individual builder's personal perspective (**"I"**, **"my"**, **"me"**).
+3. **Tailored Visuals**: 
+   - Once the user selects their preferred draft, design an image prompt specifically tailored to that chosen post's theme (e.g., system architecture diagram, UI mockup, or dark-mode technical infographic).
+   - Offload heavy technical details and workflows into the visual asset so the tweet text stays punchy and hook-driven. Call `generate_image` if available.
 
-### 4. Tailored Image Generation & Infographic Offloading
-- **Offload Details into the Visual Asset**: Since tweet text is limited to 280 characters, design the image prompt to carry the detailed architectural breakdown, code flow, or pros/cons directly inside a high-res dark-mode infographic!
-- **Generate Image AFTER Draft Selection**: Design the image prompt ONLY after the user selects their preferred draft option, ensuring the visual perfectly matches the selected post's theme.
-- **STRICT BAN ON GENERIC MASCOT IMAGES**: Do NOT generate capybara images or generic mascot art unless explicitly requested. Visuals must represent the project architecture, dark-mode code flow, UI mockup, or a technical infographic displaying the post's core ideas.
-- If an image generation tool (like `generate_image` or an MCP image server) is available, call it with the draft-tailored prompt. If not available, skip image generation or describe the visual concept textually.
-
-### 5. Final Output Presenting
-- Output the chosen draft along with its matching generated image in a clean markdown code block ready to post to Twitter/X.
-- Explicitly report the exact character count of the text post to verify it is under 280 characters.
-
-## Common Mistakes
-- **Exceeding Twitter's 280-character limit**: Single tweets over 280 characters get cropped on Twitter. Always keep text under 250 characters and offload details into the image.
-- **Using hardcoded category labels ("Angle A", "Angle B")**: Describe session events directly in plain English.
-- **Inventing fake cause-and-effect links**: Never link unrelated developer observations into a fake story.
-- **Writing in corporate "we" instead of personal "I"**: Always write from the personal "I/my" perspective.
-- **Generating the image before draft selection**: Always let the user select their text draft first, then generate an image tailored specifically to that chosen draft.
+## Core Principles
+- **Authentic Voice**: Write from an individual developer's perspective ("I", "my") sharing genuine thoughts—never corporate "we" PR copy or rigid templates.
+- **Project-Specific Visuals**: Create visual diagrams and infographics matching the user's specific product, avoiding generic mascot art.
+- **Draft-First Flow**: Always confirm the text draft before generating the supporting visual.

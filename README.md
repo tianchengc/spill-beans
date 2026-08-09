@@ -118,11 +118,11 @@ Instruct Capy-Dev to adjust the tone, format, or technical focus of your updates
 
 ## 📖 Interactive Workflow Flow (5-Step Execution)
 When triggered, `spill-beans` executes the following interactive flow:
-1. **Harvest & Summarize**: The agent reads daily chat transcripts (80% weight) and git diffs (20% weight) to compile today's technical wins and emotional peaks/valleys.
-2. **Topic Selection (/grill-me style)**: The agent extracts 2-3 unique angles (e.g. Empathetic struggle vs. Technical breakthrough vs. AI synergy/humor) and prompts you to select which ones to focus on (multi-selection).
-3. **Draft & Plan Visuals**: The agent drafts your X post/thread based on your selection, and designs visual prompts for supporting graphics.
-4. **Generate Supporting Images**: The agent runs the `generate_image` tool to create customized visual graphics (e.g., stylized code highlights or Capy-Dev illustrations).
-5. **Final Output**: The agent prints the copy-pasteable Markdown thread in chat and embeds the generated image files for download.
+1. **Harvest & Contextualize**: The agent reads daily chat transcripts (80% weight) and git diffs (20% weight) to discover your project name and summarize today's work.
+2. **Topic Selection (/grill-me Stage 1)**: The agent proposes 3 narrative angles contextualized around your project and prompts you to select your preferred topics (multi-selection).
+3. **Draft Selection (/grill-me Stage 2)**: The agent presents 3 distinct text draft options (Short Tweet, Technical Log, Story Narrative) and asks which draft you prefer.
+4. **Tailored Image Generation**: ONLY AFTER you pick your preferred draft, the agent designs an image prompt specifically tailored to that chosen draft's exact topic (e.g. system architecture vs UI mockup vs story infographic) and calls the `generate_image` tool.
+5. **Final Output**: The agent presents the final copy-pasteable Markdown post along with its perfectly matching image ready to post on X!
 
 ---
 

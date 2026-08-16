@@ -19,7 +19,7 @@ Turn raw session context, developer struggles, and breakthrough insights into au
 Present an interactive choice to the user via `ask_question` (or chat options):
 
 1. 🐦 **X (Twitter)**: Multi-card visual text carousel (1:1 square, 1–4 cards) + punchy tweet copy (< 280 chars).
-2. 💼 **LinkedIn (Personal Founder Story)**: 1 single 16:9 high-impact feature banner (or multi-page PDF carousel) + long-form authentic storytelling post with a strict 3-line hook.
+2. 💼 **LinkedIn (Personal Founder Story)**: 1 single 16:9 high-impact feature banner + long-form authentic storytelling post with a strict 3-line hook.
 3. 🚀 **Cross-Post Bundle (Both)**: Tailored copy and visuals for both X and LinkedIn generated in one unified run.
 
 Alongside platform selection, propose **3 plain-language session observations / narrative angles** extracted from the session context for the user to choose or combine.
@@ -70,6 +70,31 @@ LinkedIn truncates post text after ~180 characters with a `...more` button. The 
     3. Three minimal value-pill badges (e.g., `[ 100% Local ]`, `[ Zero SaaS Fees ]`, `[ Open Source ]`)
 - **Clean Metadata Protocol**: Automatically strip C2PA/EXIF algorithmic metadata so platform uploaders do not attach automated "Made with AI" labels.
 
+#### D. LinkedIn Exemplar Reference (Gold Standard Few-Shot)
+Study this real-world example of an authentic, high-converting LinkedIn Build-in-Public post:
+
+> **Hook (Lines 1–3 Above the Fold)**:  
+> My wife is just couple of days away from giving birth to our baby.  
+> Instead of resting, she was stressing over organizing all the receipts and files for her small business ChaDynasty tax claim.  
+> That was the exact moment I decided to build GreenVisor.  
+>  
+> **The Relatable Tension & Realization**:  
+> Even with a great CPA to support us, preparing small business tax claims used to take us days of tedious manual work. A few weeks ago, I watched the owner of a local cafe here in Ottawa spend his entire sunny afternoon buried in paper invoices. Then seeing my 9-month pregnant wife overwhelmed trying to finish her tax claim for ChaDynasty Inc. before going into labor made me realize:  
+> In 2026, no small business owner should lose their sanity over receipts.  
+>  
+> **The Reveal & Value Pillars**:  
+> So I built GreenVisor 🟢🦫 — an open-source autonomous AI accountant running 100% locally inside your AI coding agent (Claude Code, Antigravity, or Codex).  
+> What makes it different:  
+> 🔒 100% Financial Privacy: Runs locally together with whichever AI agent you choose. Zero SaaS fees, zero cloud uploads.  
+> 📝 Pure Markdown Living Memory: No databases to manage — just clean, git-diffable audit manifests.  
+> ⚖️ Statutory CPA Compliance: Automatically calculates spatial home office splits (CRA T2125 / IRS 8829), enforces the 50% Meals cap, tracks sales tax ITCs, and exports print-ready PDF breakdown reports in 30 seconds.  
+>  
+> **Emotional Return & Community CTA**:  
+> I originally built this to take the stress off my wife, but I open-sourced it so any founder, freelancer, or local business owner can reclaim their time.  
+> 👉 GitHub: https://github.com/tianchengc/greenvisor
+> Feedback, ideas, and feature requests are warmly welcomed — feel free to drop a DM or open an issue on GitHub!  
+> #BuildInPublic #AI #SmallBusiness #Productivity #IndieHacker #OpenSource #Entrepreneurship
+
 ---
 
 ### 🚀 Mode 3: Cross-Post Bundle (Both)
@@ -86,7 +111,6 @@ Generate the complete X (Twitter) package (punchy tweet + 1:1 image cards) follo
 ### For LinkedIn:
 1. **LinkedIn Post**: Ready-to-copy text with clean line breaks, emojis, and hashtags.
 2. **16:9 Feature Banner**: High-resolution 16:9 visual banner preview.
-3. **Document PDF** *(if multi-slide carousel requested)*: Download link / file path for upload as a LinkedIn Document post.
 
 ---
 

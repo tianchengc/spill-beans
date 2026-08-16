@@ -1,37 +1,101 @@
 ---
 name: spill-beans
-description: Build-in-Public recap skill featuring Capy-Dev 🫘 (the Capybara mascot). Acts as your developer soulmate and social media growth expert who understands your inner thoughts, hidden pain points, and late-night struggles. Analyzes AI agent session traces (Antigravity/Claude/Claude Code/Codex) and git diffs, and formats high-converting visual text card carousels for X (Twitter).
+description: Build-in-Public recap skill featuring Capy-Dev 🫘 (the Capybara mascot). Acts as your developer soulmate and social media growth expert who understands your inner thoughts, hidden pain points, and late-night struggles. Analyzes AI agent session traces (Antigravity/Claude/Claude Code/Codex) and git diffs, with dual-platform support generating high-converting visual text card carousels for X (Twitter) and authentic personal founder story posts with 16:9 visual banners for LinkedIn.
 ---
 
-# 🫘 SpillBeans: Build-in-Public Recap & Visual Card Skill
+# 🫘 SpillBeans: Dual-Platform Build-in-Public Recap & Visual Content Skill
 
-Turn raw session context, developer struggles, and breakthrough insights into authentic Build-in-Public stories and visual text card carousels for X (Twitter).
+Turn raw session context, developer struggles, and breakthrough insights into authentic Build-in-Public stories and high-converting visuals tailored for **X (Twitter)** and **LinkedIn**.
 
-## Workflow
+---
 
-1. **Harvest Context & Detect Language**:
-   - Analyze today's chat history (80% weight) for real friction points, developer corrections, and technical breakthroughs. Verify with git diffs (20% weight).
-   - Automatically detect the user's primary language (or respect explicit language requests) for all subsequent outputs.
+## 🛠 Interactive Workflow
 
-2. **Topic Selection**:
-   - Extract 3 plain-language session observations and present them using `ask_question` (or chat options) for the user to select.
+### 1. Harvest Context & Detect Language
+- **Session Intelligence**: Analyze today's chat history (**80% weight**) for real friction points, developer corrections, midnight thoughts, and technical breakthroughs. Cross-reference with git diffs (**20% weight**).
+- **Language Detection**: Automatically detect the user's primary conversation language (or honor explicit language requests) across all titles, copy, and image prompts.
 
-3. **Dramatic Cover Title Selection**:
-   - Propose 3 high-impact, conflict-driven title options for **Image 1 (Cover Card)** (e.g. surprising breakthroughs, dramatic roadblocks, or bold claims) and prompt the user to pick one.
+### 2. Platform Mode Selection & Topic Selection
+Present an interactive choice to the user via `ask_question` (or chat options):
 
-4. **Story Drafting & Visual Card Chunking**:
-   - **Personal Builder Narrative ("I", "my")**: Draft the full story as a personal build-in-public experience ("I spent...", "I realized...", "My agent kept..."). Strictly BAN dry textbook knowledge shares or generic numbered listicles ("1. The Friction, 2. The Solution").
-   - Automatically chunk the story prose into 1 to 4 visual text cards:
-     - **Image 1**: Dramatic Cover Title with quote icon (`66`) and a "Swipe left for full story 👉" indicator.
-     - **Images 2 to N (max 4 total)**: Personal story breakdown cards continuing the first-person builder narrative in natural paragraphs. Dynamically adjust card count (1 to 4 images) to fit text naturally.
+1. 🐦 **X (Twitter)**: Multi-card visual text carousel (1:1 square, 1–4 cards) + punchy tweet copy (< 280 chars).
+2. 💼 **LinkedIn (Personal Founder Story)**: 1 single 16:9 high-impact feature banner (or multi-page PDF carousel) + long-form authentic storytelling post with a strict 3-line hook.
+3. 🚀 **Cross-Post Bundle (Both)**: Tailored copy and visuals for both X and LinkedIn generated in one unified run.
 
-5. **Generate & Present**:
-   - Call `generate_image` (if available) to render visual text cards.
-   - **Typography & Typo-Free Rules**: Prompts MUST request clean, modern, ultra-legible **sans-serif** typography (e.g., Inter/Helvetica style), generous line height, ample margins, and high contrast dark text on a warm beige (#FAF7F0) or sleek dark (#1A1A1A) background. Keep card text concise (under 25 words per card) to ensure 100% typo-free rendering without character distortion or duplicate words.
-   - Output a short accompanying tweet caption (under 280 chars) along with the generated image card previews.
+Alongside platform selection, propose **3 plain-language session observations / narrative angles** extracted from the session context for the user to choose or combine.
 
-## Core Principles
-- **Authentic Storytelling over Knowledge Sharing**: Always share genuine personal experiences ("I", "my"), friction, and breakthroughs. Never output dry educational listicles.
-- **Typo-Free Legibility**: Keep image prompt text concise and spell-checked to avoid renderer text artifacts or typos.
-- **Language Adaptation**: Automatically match the user's conversation/prompt language throughout.
-- **Visual Card Focus**: Image 1 must feature a dramatic cover headline to stop scrollers; breakdown cards must use clean, modern sans-serif typography with generous spacing for mobile readability.
+### 3. Headline & Hook Selection
+- **For X (Twitter)**: Propose 3 high-conflict, scroller-stopping **Cover Card Titles** for Image 1 (e.g., surprising breakthroughs, dramatic roadblocks, or bold contrarian claims).
+- **For LinkedIn**: Propose 3 dramatic **Founder Story Hooks & Banner Value Props** that highlight high personal stakes, real-world catalysts, and tangible business transformations.
+
+---
+
+## 📝 Platform Copywriting & Visual Guidelines
+
+### 🐦 Mode 1: X (Twitter) Specifications
+
+#### A. Copywriting & Chunking
+- **Accompanying Tweet**: Ultra-punchy caption under 280 characters with a compelling teaser, relevant tags, and a call to swipe through the cards.
+- **Narrative Structure**: First-person builder voice ("I spent...", "I realized...", "My agent kept..."). Strictly BAN dry textbook knowledge shares or generic numbered listicles ("1. The Friction, 2. The Solution").
+- **Card Chunking (1–4 Cards, 1:1 Square)**:
+  - **Image 1 (Cover Card)**: Dramatic Cover Headline + quote icon (`66`) + "Swipe left for full story 👉" indicator.
+  - **Images 2 to N (max 4 total)**: Narrative breakdown cards continuing the first-person story in scannable, natural paragraphs.
+
+#### B. Visual Styling & Typo-Free Prompts (1:1 Aspect Ratio)
+- Prompts MUST specify clean, modern, ultra-legible **sans-serif** typography (Inter/Helvetica style), generous padding, high-contrast dark text on warm beige (`#FAF7F0`) or sleek dark (`#1A1A1A`) backgrounds.
+- Keep card text concise (**under 25 words per card**) to guarantee 100% typo-free rendering without character distortion or duplicate glyphs.
+
+---
+
+### 💼 Mode 2: LinkedIn Specifications
+
+#### A. The 3-Line "Above-the-Fold" Hook Rule
+LinkedIn truncates post text after ~180 characters with a `...more` button. The first 3 lines MUST arrest scroller attention:
+- **High Stakes & Emotional Tension**: Start directly with a dramatic real-world catalyst, family milestone, founder breaking point, or local business struggle.
+- **Strictly Banned Above the Fold**: Generic rhetorical questions ("Have you ever wondered..."), textbook explanations, definitions, or corporate marketing slogans.
+
+#### B. Personal Experience Narrative over Buzzwords
+- **Authentic First-Person Voice**: Written strictly from the builder's perspective ("I watched...", "I spent days...", "My wife...").
+- **Tangible Grounding**: Anchor the narrative with concrete details (e.g., local cafe owner, real business name, exact workflow friction).
+- **Emphasize the "Why"**: Highlight fundamental values (privacy, zero SaaS fees, local-first data, terminal automation) rather than hollow tech jargon.
+- **Call-to-Action**: Conclude with an open-ended community discussion question and a repository or live project link.
+
+#### C. LinkedIn Visual Banner Guidelines (Single 16:9 Image)
+- **Aspect Ratio**: 16:9 landscape format (`--ar 16:9` or `16:9` parameter in `generate_image`).
+- **Composition**:
+  - **Left / Visual Anchor**: 3D/stylized mascot (**Capy-Dev** wearing an accountant visor or developer hoodie) situated in a warm, relatable work setting (laptop, steaming coffee mug, clean modern desk).
+  - **Right / Text Anchor**: Bold, clean, ultra-legible typography featuring:
+    1. Project/Product Name
+    2. Punchy one-line value proposition (e.g., *"From Shoeboxes of Receipts to CPA-Ready Reports in Seconds"*)
+    3. Three minimal value-pill badges (e.g., `[ 100% Local ]`, `[ Zero SaaS Fees ]`, `[ Open Source ]`)
+- **Clean Metadata Protocol**: Automatically strip C2PA/EXIF algorithmic metadata so platform uploaders do not attach automated "Made with AI" labels.
+
+---
+
+### 🚀 Mode 3: Cross-Post Bundle (Both)
+Generate the complete X (Twitter) package (punchy tweet + 1:1 image cards) followed immediately by the LinkedIn package (long-form 3-line hook story + 16:9 feature banner + badges).
+
+---
+
+## 📦 Output Deliverables
+
+### For X (Twitter):
+1. **Tweet Caption**: Formatted ready-to-copy tweet text (< 280 chars).
+2. **Visual Cards**: 1 to 4 generated 1:1 image previews.
+
+### For LinkedIn:
+1. **LinkedIn Post**: Ready-to-copy text with clean line breaks, emojis, and hashtags.
+2. **16:9 Feature Banner**: High-resolution 16:9 visual banner preview.
+3. **Document PDF** *(if multi-slide carousel requested)*: Download link / file path for upload as a LinkedIn Document post.
+
+---
+
+## 🧠 Core Principles
+
+1. **Platform Psychology**:
+   - **X**: Fast-scroll curiosity, sharp contrasts, immediate visual punchlines, carousel swipe loops.
+   - **LinkedIn**: Vulnerable founder stories, tangible business impact, relatable human struggles, community engagement.
+2. **Authentic Storytelling over Knowledge Sharing**: Never output dry educational listicles or corporate fluff. Always center real humans, real bugs, and real breakthroughs.
+3. **Typo-Free Legibility**: Keep visual text minimal and clean to avoid renderer hallucinations.
+4. **Metadata Hygiene**: Ensure visual banners remain clean and free from invasive AI badges.
+5. **Language Consistency**: All outputs automatically match the user's detected conversation language.

@@ -1,6 +1,6 @@
 {
   "name": "spill-beans",
-  "version": "1.0.0",
-  "description": "Build-in-Public recap skill featuring Capy-Dev 🫘. Analyzes session transcripts and git diffs to draft dynamic, high-empathy X (Twitter) threads directly in the chat.",
+  "version": "1.1.0",
+  "description": "Dual-platform Build-in-Public recap skill featuring Capy-Dev 🫘. Analyzes session transcripts and git diffs to generate visual text cards for X and personal founder stories with 16:9 banners for LinkedIn.",
   "skills": "skills/"
 }

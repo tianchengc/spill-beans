@@ -6,14 +6,14 @@
 
 <p align="center">
   <b>Your Developer Soulmate & Social Media Growth Expert for Building in Public.</b><br/>
-  Turn raw AI agent chaos, midnight thoughts, and hard-fought bug victories into viral X (Twitter) & visual card posts.
+  Turn raw AI agent chaos, midnight thoughts, and hard-fought bug victories into viral <b>X (Twitter)</b> visual cards & authentic <b>LinkedIn</b> founder stories.
 </p>
 
 <p align="center">
   <a href="#-quick-start"><img src="https://img.shields.io/badge/Persona-Dev_Soulmate_🫘-purple.svg" alt="Persona"/></a>
   <a href="#-cross-agent-compatibility"><img src="https://img.shields.io/badge/Agents-Antigravity_%7C_Claude_%7C_Codex-blue.svg" alt="Compatibility"/></a>
+  <a href="#-platforms"><img src="https://img.shields.io/badge/Platforms-X_%7C_LinkedIn-black.svg" alt="Platforms"/></a>
   <a href="#-license"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License"/></a>
-  <a href="https://x.com"><img src="https://img.shields.io/badge/X-BuildInPublic-black.svg" alt="X BuildInPublic"/></a>
 </p>
 
 ---
@@ -25,18 +25,23 @@ Most build-in-public tools just dump boring git logs or dry status updates. **Sp
 Capy-Dev (your mascot & co-pilot) looks beyond raw code diffs to read between the lines:
 - **It knows your silent frustrations**: Spending 3 hours on a single race condition or fighting an AI agent's hallucination.
 - **It knows your inner monologue**: Asking yourself if your architecture is brilliant or totally over-engineered at 1:30 AM.
-- **It bypasses character limits via Visual Text Cards**: Formats your posts into high-converting 1-to-4 visual text cards. Image 1 grabs scrollers with a dramatic conflict title, while Images 2–4 tell the full uninhibited story!
+- **Dual-Platform Architecture (X & LinkedIn)**:
+  - 🐦 **X (Twitter)**: Formats your posts into high-converting 1-to-4 visual text cards (1:1 square) with dramatic conflict hook covers.
+  - 💼 **LinkedIn**: Formats your posts into compelling personal founder stories with strict 3-line "above-the-fold" hooks and 16:9 feature visual banners with value-pill badges.
+  - 🚀 **Cross-Post Bundle**: Generates tailored copy and visuals for both platforms in one run.
+- **Clean Metadata Hygiene**: Automatically strips C2PA/EXIF metadata so platform uploaders won't flag graphics with unwanted AI badges.
 - **It speaks your language automatically**: Seamlessly adapts to any language specified by the user.
 
-> *"The best build-in-public content isn't polished marketing copy. It's spilling the beans on your real thoughts, pain points, and breakthroughs in scannable, attention-grabbing visual cards."*
+> *"The best build-in-public content isn't polished marketing copy. It's spilling the beans on your real thoughts, pain points, and breakthroughs in scannable, attention-grabbing visual formats."*
 
 ---
 
 ## ✨ Features
 
 - 🦫 **Dev Soulmate Persona**: Hyper-perceptive tone that understands developer psychology, imposter syndrome, and the thrill of a green test suite.
-- 📸 **Visual Text Cards**: Uses Twitter's maximum 4 attached images limit to publish complete stories in comfortable, legible text cards—bypassing the 280-character limit without requiring long plain-text threads.
-- 💥 **Dramatic Hook Cover Cards**: Image 1 features high-impact headlines, hook and design elements to stop scrollers in their tracks.
+- 🐦 **X (Twitter) Visual Text Cards**: Uses Twitter's 4-image grid with clean, typo-free typography (< 25 words/card) and dramatic cover cards.
+- 💼 **LinkedIn Founder Story Mode**: Long-form authentic storytelling with high-stakes 3-line hooks, emotional tension, and tangible real-world transformation.
+- 🎨 **16:9 Feature Banners**: Generates high-impact 16:9 visual banners featuring Capy-Dev with project branding and 3 value-pill badges.
 - 🌐 **Auto Multi-Lingual Support**: Automatically detects the user's language and generates all topics, titles, story copy, and visual card prompts accordingly.
 - 🤖 **Universal Agent Support**: Fully compatible with **Google Antigravity**, **Claude Code**, and **OpenAI Codex** workflows.
 - 🚀 **Zero-Setup Workflow**: No OAuth tokens, no APIs, and no local script configurations. Works entirely in-session for copy-paste velocity.
@@ -95,7 +100,7 @@ You can install `spill-beans` using plugin managers or manually download the ski
 
 ---
 
-## 📖 Examples
+## 📖 Examples & Workflow
 
 Once installed, simply trigger the skill directly in your chat session.
 
@@ -104,27 +109,12 @@ Invoke the command using slash commands or natural language:
 * `/spill-beans`
 * `Act as my dev soulmate and spill the beans on today's dev progress!`
 
-### 2. Specifying a Time Range
-You can ask the agent to recap specific time windows:
-* `/spill-beans recap yesterday's progress`
-* `Act as my dev soulmate and summarize my commits from this week`
-* `/spill-beans for range 2026-08-01..2026-08-05`
-
-### 3. Customizing Content & Style
-Instruct Capy-Dev to adjust the tone, format, or technical focus of your updates:
-* `/spill-beans focus on the struggle we had with async/await and make it sarcastic`
-* `/spill-beans write a technical deep-dive on the new database schema and skip the emotional monologue`
-
----
-
-## 📖 Interactive Workflow Flow (5-Step Execution)
-
-When triggered, `spill-beans` executes the following interactive flow:
-1. **Harvest Context**: The agent reads daily chat transcripts (80% weight) and git diffs (20% weight) to discover your project name and summarize today's work.
-2. **Topic Selection (/grill-me Stage 1)**: The agent proposes 3 narrative topics in plain prose and prompts you to select your preferred observation(s).
-3. **Dramatic Cover Title Selection (/grill-me Stage 2)**: The agent proposes high-conflict **Post Title options** designed specifically for **Image 1 (Cover Card)**
-4. **Story Drafting & Dynamic Image Chunking**: The agent writes the full, uninhibited story prose and automatically partitions the text into 1 to 4 visual text cards with legible font sizing and line spacing.
-5. **Image Generation & Final Presentation**: The agent generates the visual cards (Image 1 Cover + Images 2..N Story Cards) and presents the final post copy ready to share on X (Twitter)!
+### 2. Interactive Flow
+1. **Harvest Context**: Agent reads session chat history (80% weight) and git diffs (20% weight) to extract breakthroughs and friction points.
+2. **Platform & Topic Selection**: Choose between **X (Twitter)**, **LinkedIn**, or **Cross-Post Bundle**, and select from 3 plain-language narrative observations.
+3. **Headline & Hook Selection**: Select high-impact cover titles (for X) or dramatic 3-line founder hooks & value props (for LinkedIn).
+4. **Drafting & Visual Generation**: Tailored copy is drafted and visual assets (1:1 text cards or 16:9 feature banner) are rendered.
+5. **Final Presentation**: Clean, ready-to-publish copy with metadata-stripped visuals.
 
 ---
 
